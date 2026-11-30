@@ -134,6 +134,48 @@ export const projects = [
 
   {
     index: '02',
+    title: 'OmniCampus ERP',
+    tagline: 'An ERP that runs an entire university',
+    year: '2026',
+    role: 'University project · Build in progress',
+    description:
+      'A university management system that keeps academics, faculty, students, fees and exams in one place instead of five separate spreadsheets. Separate sign-in portals for students and faculty, each landing on its own dashboard of records, schedules and analytics.',
+    tags: ['University ERP', 'Student portal', 'Faculty portal', 'Analytics', 'Vercel'],
+    visual: 'dashboard',
+    featured: true,
+    github: 'https://github.com/gauravexp007',
+    demo: 'https://omnicampus-gamma.vercel.app/',
+  },
+  {
+    index: '03',
+    title: 'FocusX',
+    tagline: 'A focus and study companion for students',
+    year: '2026',
+    role: 'Design + build · Solo',
+    description:
+      'A student productivity workspace that keeps the whole study day in one place: Pomodoro focus sessions with soundscapes, a task board for coursework, study-time analytics, a reading tracker and a text-to-handwriting studio that turns typed notes into revision sheets.',
+    tags: ['React', 'Vite', 'Tailwind', 'Productivity', 'Vercel'],
+    visual: 'focus',
+    featured: true,
+    github: 'https://github.com/gauravexp007',
+    demo: 'https://focus-x-students.vercel.app/',
+  },
+  {
+    index: '04',
+    title: 'NutriVision',
+    tagline: 'Point your camera at a meal, know what is on the plate',
+    year: '2026',
+    role: 'Design + build · Solo',
+    description:
+      'A food recognition and nutrition analyzer: point the camera at a meal, review the foods and portions it found, then keep a daily record of the numbers that matter. Detection runs on the device, portions are correctable in one tap, targets are yours instead of generic ones, and meals stay available offline.',
+    tags: ['React', 'Firebase', 'On-device ML', 'Camera', 'Vercel'],
+    visual: 'nutrition',
+    featured: true,
+    github: 'https://github.com/gauravexp007',
+    demo: 'https://nutrivisionx.vercel.app/scan',
+  },
+  {
+    index: '05',
     title: 'Nebula Analytics',
     tagline: 'Real-time product analytics for small teams',
     year: '2025',
@@ -147,7 +189,7 @@ export const projects = [
     demo: 'https://example.com/',
   },
   {
-    index: '03',
+    index: '06',
     title: 'CampusConnect',
     tagline: 'The missing operating system for campus life',
     year: '2025',
@@ -161,7 +203,7 @@ export const projects = [
     demo: 'https://example.com/',
   },
   {
-    index: '04',
+    index: '07',
     title: 'VisionSort AI',
     tagline: 'Drag, drop, and understand your images',
     year: '2024',
@@ -175,7 +217,7 @@ export const projects = [
     demo: 'https://example.com/',
   },
   {
-    index: '05',
+    index: '08',
     title: 'DevDock',
     tagline: 'A command centre for developer snippets',
     year: '2024',
@@ -189,7 +231,7 @@ export const projects = [
     demo: 'https://example.com/',
   },
   {
-    index: '06',
+    index: '09',
     title: 'OrbitUI',
     tagline: 'Motion-first React components, open source',
     year: '2023',

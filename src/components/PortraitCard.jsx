@@ -177,23 +177,43 @@ function PortraitArtwork() {
   )
 }
 
-export default function PortraitCard() {
+export default function PortraitCard({ compact = false }) {
   return (
-    <div className="relative w-[min(76vw,330px)] sm:w-[360px] lg:w-[400px]">
+    <div
+      className={
+        compact
+          ? 'relative w-full'
+          : 'relative w-[min(76vw,330px)] sm:w-[360px] lg:w-[400px]'
+      }
+    >
       <div
-        className="absolute -inset-12 -z-10 rounded-full opacity-80 blur-[70px]"
+        className={`absolute -z-10 rounded-full opacity-80 ${
+          compact ? '-inset-5 blur-[46px]' : '-inset-12 blur-[70px]'
+        }`}
         style={{
           background:
             'radial-gradient(circle at 50% 40%, rgba(201,79,102,0.14), rgba(122,92,255,0.2) 45%, transparent 70%)',
         }}
         aria-hidden
       />
-      <div className="pointer-events-none absolute -inset-6 -z-10 animate-spin-slower rounded-full border border-dashed border-white/10" aria-hidden />
-      <div className="pointer-events-none absolute -inset-2 -z-10 rounded-[32px] border border-white/[0.06]" aria-hidden />
+      <div
+        className={`pointer-events-none absolute -z-10 animate-spin-slower rounded-full border border-dashed border-white/10 ${
+          compact ? '-inset-3' : '-inset-6'
+        }`}
+        aria-hidden
+      />
+      <div
+        className={`pointer-events-none absolute -z-10 border border-white/[0.06] ${
+          compact ? '-inset-1.5 rounded-[20px]' : '-inset-2 rounded-[32px]'
+        }`}
+        aria-hidden
+      />
 
       <TiltCard max={6} className="relative">
-        <div className="glass rounded-[26px] p-2">
-          <div className="relative overflow-hidden rounded-[20px]">
+        <div className={`glass ${compact ? 'rounded-[18px] p-1.5' : 'rounded-[26px] p-2'}`}>
+          <div
+            className={`relative overflow-hidden ${compact ? 'rounded-[13px]' : 'rounded-[20px]'}`}
+          >
             {profile.photo ? (
               <img
                 src={profile.photo}
@@ -209,34 +229,40 @@ export default function PortraitCard() {
             <div className="pointer-events-none absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-[#060608]/70 via-[#060608]/15 to-transparent" />
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#060608] via-[#060608]/55 to-transparent" />
 
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
-              <div>
-                <p className="font-name text-[15px] font-bold leading-tight tracking-[0.01em] text-chalk">
-                  {profile.name}
-                </p>
-                <p className="mt-0.5 text-[10px] uppercase tracking-[0.2em] text-chalk/50">
-                  B.Tech · CSE · 2027
-                </p>
+            {!compact && (
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
+                <div>
+                  <p className="font-name text-[15px] font-bold leading-tight tracking-[0.01em] text-chalk">
+                    {profile.name}
+                  </p>
+                  <p className="mt-0.5 text-[10px] uppercase tracking-[0.2em] text-chalk/50">
+                    B.Tech · CSE · 2027
+                  </p>
+                </div>
+                <span className="flex items-center gap-1.5 rounded-full border border-wine/25 bg-wine/10 px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] text-wine">
+                  <span className="h-1 w-1 rounded-full bg-wine" />
+                  Open
+                </span>
               </div>
-              <span className="flex items-center gap-1.5 rounded-full border border-wine/25 bg-wine/10 px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] text-wine">
-                <span className="h-1 w-1 rounded-full bg-wine" />
-                Open
-              </span>
-            </div>
+            )}
           </div>
 
-          <div className="flex items-center justify-between px-3 pb-1.5 pt-3">
-            <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] text-muted">
-              <Icon name="mapPin" className="h-3 w-3 text-wine/70" />
-              India
-            </span>
-            <span className="font-display text-[10px] uppercase tracking-[0.16em] text-muted">
-              Portfolio / 2026
-            </span>
-          </div>
+          {!compact && (
+            <div className="flex items-center justify-between px-3 pb-1.5 pt-3">
+              <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] text-muted">
+                <Icon name="mapPin" className="h-3 w-3 text-wine/70" />
+                India
+              </span>
+              <span className="font-display text-[10px] uppercase tracking-[0.16em] text-muted">
+                Portfolio / 2026
+              </span>
+            </div>
+          )}
         </div>
       </TiltCard>
 
+      {!compact && (
+        <>
       <div className="absolute -left-3 top-[22%] animate-float sm:-left-8">
         <div className="glass-soft flex items-center gap-2 rounded-full px-3 py-1.5 shadow-lg shadow-black/40">
           <span className="font-display text-[10px] text-wine">&#123; &#125;</span>
@@ -270,6 +296,8 @@ export default function PortraitCard() {
           <p className="mt-1 text-[9px] uppercase tracking-[0.16em] text-muted">CGPA</p>
         </div>
       </div>
+        </>
+      )}
     </div>
   )
 }

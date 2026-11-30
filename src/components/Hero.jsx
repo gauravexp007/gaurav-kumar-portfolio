@@ -104,7 +104,7 @@ export default function Hero({ ready }) {
         0.28,
       )
       .to(
-        root.querySelector('[data-hero-portrait]'),
+        root.querySelectorAll('[data-hero-portrait]'),
         { y: 0, autoAlpha: 1, scale: 1, duration: 1.2 },
         0.18,
       )
@@ -170,25 +170,36 @@ export default function Hero({ ready }) {
               </span>
             </div>
 
-            <p
-              data-hero-fade
-              className="mt-7 font-sword text-[clamp(2rem,4.4vw,3rem)] leading-[1.1] text-wine"
-            >
-              Hello, I&apos;m
-            </p>
+            <div className="mt-6 flex items-start gap-3 sm:gap-5 lg:mt-7 lg:block">
+              <div className="min-w-0 flex-1">
+                <p
+                  data-hero-fade
+                  className="font-sword text-[clamp(1.7rem,4.4vw,3rem)] leading-[1.1] text-wine"
+                >
+                  Hello, I&apos;m
+                </p>
 
-            <h1 className="mt-1.5 font-name font-bold leading-[0.94] tracking-[-0.015em]">
-              <span className="split-line">
-                <span className="split-inner text-[clamp(2.7rem,9vw,7.2rem)]">
-                  {profile.firstName}
-                </span>
-              </span>
-              <span className="split-line mt-1">
-                <span className="split-inner pr-[0.05em] text-[clamp(2.7rem,9vw,7.2rem)] text-gradient">
-                  {profile.lastName}
-                </span>
-              </span>
-            </h1>
+                <h1 className="mt-1 font-name font-bold leading-[0.94] tracking-[-0.015em]">
+                  <span className="split-line">
+                    <span className="split-inner text-[clamp(2.3rem,9vw,7.2rem)]">
+                      {profile.firstName}
+                    </span>
+                  </span>
+                  <span className="split-line mt-1">
+                    <span className="split-inner pr-[0.05em] text-[clamp(2.3rem,9vw,7.2rem)] text-gradient">
+                      {profile.lastName}
+                    </span>
+                  </span>
+                </h1>
+              </div>
+
+              <div
+                data-hero-portrait
+                className="w-[36vw] max-w-[168px] min-w-[104px] shrink-0 pt-0.5 lg:hidden"
+              >
+                <PortraitCard compact />
+              </div>
+            </div>
 
             <div
               data-hero-fade
@@ -258,7 +269,7 @@ export default function Hero({ ready }) {
 
           <motion.div
             style={{ y: portraitY }}
-            className="relative flex justify-center lg:col-span-5 lg:justify-end"
+            className="relative hidden justify-center lg:col-span-5 lg:flex lg:justify-end"
           >
             <div data-hero-portrait>
               <PortraitCard />
